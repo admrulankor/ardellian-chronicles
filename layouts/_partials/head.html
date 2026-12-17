@@ -1,0 +1,54 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+
+<title>
+  {{- if .IsHome -}}
+    {{ site.Title }}{{ with site.Params.tagline }} — {{ . }}{{ end }}
+  {{- else -}}
+    {{ .Title }} · {{ site.Title }}
+  {{- end -}}
+</title>
+
+{{- $desc := .Summary | default site.Params.description | plainify | truncate 160 }}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{- range .AlternativeOutputFormats }}
+  {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
+{{- end }}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Noto+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+<script>
+  (() => {
+    try {
+      const stored = localStorage.getItem("theme");
+      const mode = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = mode === "dark" || (mode === "system" && prefersDark);
+      const root = document.documentElement;
+      root.classList.toggle("dark", isDark);
+      root.dataset.themeMode = mode;
+      root.style.colorScheme = isDark ? "dark" : "light";
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", isDark ? "dark" : "light");
+    } catch (_) {}
+  })();
+</script>
+
+{{- with resources.Get "css/main.css" -}}
+  {{- $opts := dict "minify" hugo.IsProduction -}}
+  {{- with . | css.TailwindCSS $opts -}}
+    {{- if hugo.IsDevelopment -}}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- else -}}
+      {{- with . | fingerprint -}}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

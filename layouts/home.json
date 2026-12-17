@@ -1,0 +1,23 @@
+{{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections -}}
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- $tags := slice -}}
+  {{- range (.GetTerms "tags") -}}
+    {{- $tags = $tags | append .LinkTitle -}}
+  {{- end -}}
+  {{- $series := slice -}}
+  {{- range (.GetTerms "series") -}}
+    {{- $series = $series | append .LinkTitle -}}
+  {{- end -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "permalink" .RelPermalink
+    "section" (.CurrentSection.Title | default .Section)
+    "date" (.Date.Format "Jan 2, 2006")
+    "summary" (.Summary | plainify | strings.TrimSpace)
+    "tags" $tags
+    "series" $series
+    "content" (.Plain | truncate 2000)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

@@ -1,0 +1,17 @@
+{
+  "name": "ardellian-chronicles",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "hugo server -D",
+    "build": "hugo --gc --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "@tailwindcss/typography": "^0.5.16",
+    "tailwindcss": "^4.3.0"
+  },
+  "dependencies": {
+    "fuse.js": "^7.1.0"
+  }
+}

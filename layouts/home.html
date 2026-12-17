@@ -1,0 +1,146 @@
+{{ define "main" }}
+  {{- $heroImg := site.Params.heroImage -}}
+  <!-- Hero Banner -->
+  <section
+    aria-label="Site banner"
+    class="relative bg-neutral-400/75 dark:bg-neutral-800/90 border-b border-neutral-300/60 dark:border-neutral-800"
+    {{- if $heroImg }} style="background-image: url('{{ $heroImg | relURL }}'); background-size: cover; background-position: center;"{{ end -}}
+  >
+    {{- if $heroImg }}
+      <div class="absolute inset-0 bg-neutral-900/45 dark:bg-neutral-950/60" aria-hidden="true"></div>
+    {{- end }}
+
+    <div class="relative max-w-4xl mx-auto px-6 py-16 sm:py-24 text-center">
+      <h1 class="font-display text-3xl sm:text-5xl tracking-tight {{ if $heroImg }}text-white{{ else }}text-neutral-950 dark:text-white{{ end }}">
+        {{ site.Params.tagline | default "Where tomorrow warps" }}
+      </h1>
+
+      <div class="relative max-w-xl mx-auto mt-7">
+        <label for="hero-search-input" class="sr-only">Search chronicles</label>
+        <input
+          id="hero-search-input"
+          type="search"
+          data-hero-search-input
+          placeholder="Search"
+          autocomplete="off"
+          class="w-full px-5 py-3.5 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 border border-neutral-200 dark:border-neutral-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand text-base"
+        >
+        <div
+          data-hero-search-results
+          class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 shadow-xl rounded-lg overflow-hidden max-h-96 overflow-y-auto"
+        ></div>
+      </div>
+    </div>
+  </section>
+
+  {{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections -}}
+  {{- $latest := index $posts 0 -}}
+  {{- $startHere := sort (where $posts "Params.startHere" true) "Params.startHereWeight" "asc" -}}
+  {{- $recent := after 1 $posts | first 6 -}}
+
+  <!-- Two-Column Body (matches mockup) -->
+  <div class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(270px,1fr)] gap-12 lg:gap-16 items-start">
+    <!-- Left Column: Full-Text Latest Post -->
+    <section aria-label="Latest post">
+      {{- with $latest -}}
+        <p class="text-sm font-bold text-neutral-700 dark:text-neutral-300 mb-2">Latest post</p>
+        <h2 class="font-display text-4xl sm:text-5xl leading-[1.12] tracking-tight text-neutral-950 dark:text-white">
+          <a href="{{ .RelPermalink }}" class="hover:text-brand dark:hover:text-brand transition-colors">
+            {{ .Title }}
+          </a>
+        </h2>
+
+        <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span>By {{ .Params.author | default site.Params.author }}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>{{ .ReadingTime }} min read</span>
+          <span aria-hidden="true">&middot;</span>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          {{- with .CurrentSection -}}
+            <span aria-hidden="true">&middot;</span>
+            <a href="{{ .RelPermalink }}" class="font-medium text-brand-hover dark:text-brand hover:underline">{{ .Title }}</a>
+          {{- end -}}
+        </p>
+
+        <div class="prose prose-neutral dark:prose-invert max-w-none mt-8">
+          {{ .Content }}
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4">
+          <a href="{{ .RelPermalink }}" class="font-medium text-brand-hover dark:text-brand hover:underline">
+            View post &amp; comments &rarr;
+          </a>
+          {{- with .GetTerms "tags" -}}
+            <div class="flex flex-wrap gap-1.5">
+              {{- range first 4 . -}}
+                <a href="{{ .RelPermalink }}" class="text-xs px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-brand transition-colors">
+                  #{{ .LinkTitle }}
+                </a>
+              {{- end -}}
+            </div>
+          {{- end -}}
+        </div>
+      {{- else -}}
+        <p class="text-neutral-600 dark:text-neutral-400">No chronicles published yet.</p>
+      {{- end -}}
+    </section>
+
+    <!-- Right Sidebar: Start here + Latest posts -->
+    <aside aria-label="Discover chronicles" class="lg:sticky lg:top-8 space-y-12">
+      <section>
+        <h2 class="font-display text-2xl sm:text-3xl text-neutral-950 dark:text-white mb-5">Start here</h2>
+        {{- if gt (len $startHere) 0 -}}
+          <ul class="space-y-5">
+            {{- range $startHere -}}
+              <li>
+                <a href="{{ .RelPermalink }}" class="group block">
+                  <span class="font-display text-lg text-neutral-900 dark:text-neutral-100 group-hover:text-brand transition-colors">
+                    {{ .Title }}
+                  </span>
+                  {{- with .Summary -}}
+                    <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2">{{ . | plainify }}</p>
+                  {{- end -}}
+                </a>
+              </li>
+            {{- end -}}
+          </ul>
+        {{- else -}}
+          <p class="text-sm text-neutral-600 dark:text-neutral-400">
+            Mark posts with <code>startHere: true</code> in front matter to feature them here.
+          </p>
+        {{- end -}}
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl sm:text-3xl text-neutral-950 dark:text-white mb-5">Latest posts</h2>
+        {{- if gt (len $recent) 0 -}}
+          <ul class="space-y-4">
+            {{- range $recent -}}
+              <li>
+                <a href="{{ .RelPermalink }}" class="group block">
+                  <span class="font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-brand transition-colors leading-snug block">
+                    {{ .Title }}
+                  </span>
+                  <span class="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
+                    {{- with .CurrentSection -}}
+                      <span>{{ .Title }}</span>
+                      <span aria-hidden="true">&middot;</span>
+                    {{- end -}}
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                  </span>
+                </a>
+              </li>
+            {{- end -}}
+          </ul>
+          <div class="mt-6">
+            <a href="{{ "archives/" | relURL }}" class="text-sm font-medium text-brand-hover dark:text-brand hover:underline">
+              Browse all posts &rarr;
+            </a>
+          </div>
+        {{- else -}}
+          <p class="text-sm text-neutral-600 dark:text-neutral-400">More dispatches coming soon.</p>
+        {{- end -}}
+      </section>
+    </aside>
+  </div>
+{{ end }}

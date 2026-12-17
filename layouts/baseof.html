@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en-us" }}" class="scroll-smooth">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body class="min-h-screen flex flex-col bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 antialiased selection:bg-brand/25" data-search-index="{{ "index.json" | relURL }}">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-brand focus:text-white focus:font-medium">
+    Skip to content
+  </a>
+
+  {{- partial "header.html" . -}}
+
+  <main id="main-content" class="flex-1">
+    {{- block "main" . }}{{- end }}
+  </main>
+
+  {{- partial "footer.html" . -}}
+  {{- partial "search-modal.html" . -}}
+
+  {{- range (slice "js/main.js" "js/search.js") }}
+    {{- with resources.Get . }}
+      {{- $opts := dict "minify" hugo.IsProduction }}
+      {{- with . | js.Build $opts }}
+        {{- if hugo.IsDevelopment }}
+          <script src="{{ .RelPermalink }}" defer></script>
+        {{- else }}
+          {{- with . | fingerprint }}
+            <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</body>
+</html>

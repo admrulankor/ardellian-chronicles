@@ -1,0 +1,38 @@
+{{ define "main" }}
+  <section class="max-w-xl mx-auto px-6 py-24 text-center">
+    <h1 class="font-display text-3xl sm:text-4xl text-neutral-950 dark:text-white">
+      Warping to a random chronicle...
+    </h1>
+    <p class="mt-3 text-neutral-600 dark:text-neutral-400">
+      Selecting an entry from the archives.
+    </p>
+
+    <noscript>
+      <p class="mt-6">
+        JavaScript is required for random redirects.
+        <a href="{{ "archives/" | relURL }}" class="text-brand-hover dark:text-brand underline">Browse the Archives instead</a>.
+      </p>
+    </noscript>
+  </section>
+
+  <script>
+    (() => {
+      const indexUrl = document.body?.dataset?.searchIndex || {{ "index.json" | relURL | jsonify }};
+      fetch(indexUrl)
+        .then((res) => res.json())
+        .then((items) => {
+          if (Array.isArray(items) && items.length > 0) {
+            const pick = items[Math.floor(Math.random() * items.length)];
+            if (pick?.permalink) {
+              window.location.replace(pick.permalink);
+              return;
+            }
+          }
+          window.location.replace({{ "archives/" | relURL | jsonify }});
+        })
+        .catch(() => {
+          window.location.replace({{ "archives/" | relURL | jsonify }});
+        });
+    })();
+  </script>
+{{ end }}

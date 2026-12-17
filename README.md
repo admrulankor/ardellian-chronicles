@@ -1,0 +1,62 @@
+# Ardellian Chronicles
+
+A custom Hugo + Tailwind CSS v4.3 worldbuilding and fiction site inspired by [eldraeverse.com](https://eldraeverse.com/).
+
+## Features
+
+- **Custom Responsive Layout:** Purple header bar (`Momo Trust Display` + `Noto Sans` with `salt` / `ss01` stylistic alternates), full-width hero banner with Fuse.js search, full-text `Latest post` alongside `Start here` and `Latest posts` sidebar.
+- **Sections & Taxonomies:** `stories`, `lore`, `articles`, and `notes`, organized with a weighted `tags` cloud and ordered `series` navigation.
+- **Theme Support:** Light / Dark / System toggle in the top bar and drawer, plus `<meta name="color-scheme">` and `<meta name="darkreader-lock">` for Dark Reader compatibility.
+- **Client-side Search & Random Post:** Bundled Fuse.js full-text search (`/index.json`) and `/random/` post redirect.
+- **Comments & Newsletter Ready:** Pre-configured placeholders in `hugo.yaml` for **Giscus** (GitHub Discussions) and **Buttondown** (defaults to RSS when unset).
+
+## Local Development
+
+Install Node dependencies (required for Tailwind CSS v4.3 and Fuse.js):
+
+```powershell
+npm.cmd install
+```
+
+Start the local Hugo dev server (including drafts):
+
+```powershell
+hugo server -D
+```
+
+Build for production:
+
+```powershell
+hugo --gc --minify
+```
+
+## Writing Content
+
+Create a new entry in any section using the built-in archetypes:
+
+```powershell
+hugo new stories/my-new-story.md
+hugo new lore/my-lore-entry.md
+hugo new articles/my-article.md
+hugo new notes/my-note.md
+```
+
+Useful front matter options:
+
+- `startHere: true` & `startHereWeight: 1` — pins the entry to the homepage **Start here** sidebar.
+- `series: ["Series Name"]` — groups entries into a numbered reading sequence.
+- `tags: ["tag1", "tag2"]` — populates the weighted tag cloud and **Related Chronicles**.
+- `toc: true` — displays an expandable Table of Contents on the post page.
+- `author: Admiral Rulankor` — defaults to `params.author` in `hugo.yaml`.
+
+## Configuration (`hugo.yaml`)
+
+- **Hero Artwork:** Place an image in `static/images/hero.jpg` and set `params.heroImage: "images/hero.jpg"`.
+- **Giscus Comments:** Visit [giscus.app](https://giscus.app/), generate your repo IDs, paste them under `params.giscus`, and set `enabled: true`.
+- **Buttondown Newsletter:** Set `params.buttondown.username` to display the footer email signup form.
+
+## Deploying to GitHub Pages
+
+1. Push this repository to GitHub on the `main` branch.
+2. In your repository **Settings → Pages**, set **Source** to **GitHub Actions**.
+3. Update `baseURL` in `hugo.yaml` to match your GitHub Pages URL (or let `.github/workflows/hugo.yml` pass `base_url` automatically during CI builds).

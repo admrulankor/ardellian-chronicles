@@ -1,0 +1,115 @@
+{{ define "main" }}
+  {{- $isPost := in site.Params.mainSections .Section -}}
+  <article class="max-w-3xl mx-auto px-6 py-12">
+    <header class="mb-8">
+      {{- if $isPost -}}
+        {{- with .CurrentSection -}}
+          <a href="{{ .RelPermalink }}" class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-brand/15 text-brand-hover dark:text-brand hover:bg-brand/25 transition-colors mb-3">
+            {{ .Title }}
+          </a>
+        {{- end -}}
+      {{- end -}}
+
+      <h1 class="font-display text-4xl sm:text-5xl leading-[1.12] tracking-tight text-neutral-950 dark:text-white">
+        {{ .Title }}
+      </h1>
+
+      {{- if $isPost -}}
+        <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-400 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span>By {{ .Params.author | default site.Params.author }}</span>
+          <span aria-hidden="true">&middot;</span>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          <span aria-hidden="true">&middot;</span>
+          <span>{{ .ReadingTime }} min read</span>
+        </p>
+      {{- end -}}
+    </header>
+
+    {{- if $isPost -}}
+      {{- partial "series-nav.html" . -}}
+
+      {{- if and .Params.toc (gt (len .TableOfContents) 35) -}}
+        <details class="my-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 p-4" open>
+          <summary class="font-display text-base cursor-pointer text-neutral-900 dark:text-white">Contents</summary>
+          <div class="mt-3 text-sm prose prose-neutral dark:prose-invert max-w-none">
+            {{ .TableOfContents }}
+          </div>
+        </details>
+      {{- end -}}
+    {{- end -}}
+
+    <div class="prose prose-neutral dark:prose-invert max-w-none">
+      {{ .Content }}
+    </div>
+
+    {{- if $isPost -}}
+      {{- with .GetTerms "tags" -}}
+        <div class="mt-10 pt-6 border-t border-neutral-200 dark:border-neutral-800">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mr-2">Tags:</span>
+          <span class="inline-flex flex-wrap gap-2">
+            {{- range . -}}
+              <a href="{{ .RelPermalink }}" class="text-sm text-neutral-700 dark:text-neutral-300 hover:text-brand transition-colors">
+                #{{ .LinkTitle }}
+              </a>
+            {{- end -}}
+          </span>
+        </div>
+      {{- end -}}
+
+      {{- /* Prev / Next within mainSections */ -}}
+      {{- $allPosts := where site.RegularPages "Section" "in" site.Params.mainSections -}}
+      {{- $prev := false -}}
+      {{- $next := false -}}
+      {{- range $i, $p := $allPosts -}}
+        {{- if eq $p.RelPermalink $.RelPermalink -}}
+          {{- if lt (add $i 1) (len $allPosts) -}}
+            {{- $prev = index $allPosts (add $i 1) -}}
+          {{- end -}}
+          {{- if gt $i 0 -}}
+            {{- $next = index $allPosts (sub $i 1) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- if or $prev $next -}}
+        <nav aria-label="Post navigation" class="mt-10 pt-6 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            {{- with $prev -}}
+              <span class="block text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">&larr; Previous</span>
+              <a href="{{ .RelPermalink }}" class="font-display text-base text-neutral-900 dark:text-white hover:text-brand transition-colors">
+                {{ .Title }}
+              </a>
+            {{- end -}}
+          </div>
+          <div class="sm:text-right">
+            {{- with $next -}}
+              <span class="block text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">Next &rarr;</span>
+              <a href="{{ .RelPermalink }}" class="font-display text-base text-neutral-900 dark:text-white hover:text-brand transition-colors">
+                {{ .Title }}
+              </a>
+            {{- end -}}
+          </div>
+        </nav>
+      {{- end -}}
+
+      {{- $related := site.RegularPages.Related . | first 4 -}}
+      {{- with $related -}}
+        <section class="mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-800">
+          <h2 class="font-display text-2xl mb-4 text-neutral-900 dark:text-white">Related Chronicles</h2>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {{- range . -}}
+              <li class="rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 hover:border-brand transition-colors">
+                <span class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">{{ .CurrentSection.Title }}</span>
+                <a href="{{ .RelPermalink }}" class="mt-1 block font-display text-lg text-neutral-900 dark:text-white hover:text-brand transition-colors">
+                  {{ .Title }}
+                </a>
+              </li>
+            {{- end -}}
+          </ul>
+        </section>
+      {{- end -}}
+
+      {{- partial "giscus.html" . -}}
+    {{- end -}}
+  </article>
+{{ end }}

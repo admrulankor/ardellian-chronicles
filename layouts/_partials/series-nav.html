@@ -1,0 +1,26 @@
+{{- $current := . -}}
+{{- with .GetTerms "series" -}}
+  <aside class="my-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-5">
+    {{- range . -}}
+      {{- $seriesPages := .Pages.ByDate -}}
+      <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+        Series
+      </p>
+      <a href="{{ .RelPermalink }}" class="font-display text-lg text-neutral-900 dark:text-white hover:text-brand transition-colors">
+        {{ .LinkTitle }}
+      </a>
+      <ol class="mt-3 space-y-1.5 text-sm">
+        {{- range $idx, $p := $seriesPages -}}
+          <li class="flex items-baseline gap-2">
+            <span class="text-xs font-mono text-neutral-400">{{ add $idx 1 }}.</span>
+            {{- if eq $p.RelPermalink $current.RelPermalink -}}
+              <span class="font-semibold text-brand-hover dark:text-brand">{{ $p.Title }} <span class="text-xs font-normal text-neutral-500">(this entry)</span></span>
+            {{- else -}}
+              <a href="{{ $p.RelPermalink }}" class="text-neutral-700 dark:text-neutral-300 hover:text-brand transition-colors">{{ $p.Title }}</a>
+            {{- end -}}
+          </li>
+        {{- end -}}
+      </ol>
+    {{- end -}}
+  </aside>
+{{- end -}}

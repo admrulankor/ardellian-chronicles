@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@source "../../layouts";
+@source "../../hugo_stats.json";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Note on Noto Sans stylistic alternate 1 ("Noto IKEA"):
+ * Google Fonts' automatic subsetting may strip OpenType `salt` / `ss01` tables
+ * from Noto Sans. If you notice standard glyphs instead of the Noto IKEA
+ * alternates, drop the full `NotoSans-Variable.woff2` from
+ * notofonts/latin-greek-cyrillic into `static/fonts/` and add an @font-face rule:
+ *
+ * @font-face {
+ *   font-family: "Noto Sans";
+ *   src: url("/fonts/NotoSans-Variable.woff2") format("woff2");
+ *   font-weight: 100 900;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */
+
+@theme {
+  --font-display: "Momo Trust Display", system-ui, sans-serif;
+  --font-sans: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-brand: #8b7bf7;
+  --color-brand-hover: #7664eb;
+  --color-brand-dark: #5b4bc4;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "salt" 1, "ss01" 1;
+    font-variant-alternates: stylistic(1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.prose {
+  font-family: var(--font-sans);
+  font-feature-settings: "salt" 1, "ss01" 1;
+  font-variant-alternates: stylistic(1);
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+}
+
+.prose :is(p, li, blockquote, td, th, figcaption) {
+  font-feature-settings: "salt" 1, "ss01" 1;
+  font-variant-alternates: stylistic(1);
+}
+
+.prose a {
+  color: var(--color-brand-hover);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.dark .prose a {
+  color: #a99cff;
+}
+
+.prose a:hover {
+  opacity: 0.85;
+}
+
+.prose .footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid theme("colors.neutral.200");
+  font-size: 0.925rem;
+}
+
+.dark .prose .footnotes {
+  border-top-color: theme("colors.neutral.800");
+}
+
+.prose .footnotes hr {
+  display: none;
+}
+
+.prose sup a.footnote-ref {
+  text-decoration: none;
+  padding: 0 0.15rem;
+  font-weight: 600;
+}

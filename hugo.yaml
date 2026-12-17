@@ -1,0 +1,135 @@
+# Update baseURL to your production URL (e.g. https://<user>.github.io/<repo>/)
+baseURL: https://example.org/
+locale: en-us
+title: Ardellian Chronicles
+
+pagination:
+  pagerSize: 12
+
+taxonomies:
+  tag: tags
+  series: series
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+  section:
+    - HTML
+    - RSS
+  taxonomy:
+    - HTML
+    - RSS
+  term:
+    - HTML
+    - RSS
+
+build:
+  buildStats:
+    enable: true
+    disableClasses: false
+    disableIDs: false
+    disableTags: false
+  cachebusters:
+    - source: 'assets/notwatching/hugo_stats\.json'
+      target: 'css'
+    - source: 'assets/css/.*\.css'
+      target: 'css'
+
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: hugo_stats.json
+      target: assets/notwatching/hugo_stats.json
+      disableWatch: true
+
+security:
+  exec:
+    allow:
+      - '^(dart-)?sass$'
+      - '^go$'
+      - '^git$'
+      - '^node$'
+      - '^postcss$'
+      - '^tailwindcss$'
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+    extensions:
+      footnote: true
+
+related:
+  includeNewer: true
+  threshold: 50
+  toLower: true
+  indices:
+    - name: tags
+      weight: 100
+    - name: series
+      weight: 80
+    - name: date
+      weight: 10
+
+params:
+  author: Admiral Rulankor
+  tagline: Where tomorrow warps
+  description: Science fiction stories, worldbuilding lore, articles, and notes from the Ardellian Chronicles.
+  # Optional path under static/ (e.g. "images/hero.jpg"); leave empty for default banner
+  heroImage: ""
+  mainSections:
+    - stories
+    - lore
+    - articles
+    - notes
+  buttondown:
+    # Add your Buttondown username to enable the newsletter form in the footer
+    username: ""
+  giscus:
+    # Set enabled: true and replace placeholders with values from https://giscus.app
+    enabled: false
+    repo: "YOUR_GITHUB_USER/YOUR_REPO"
+    repoId: "YOUR_REPO_ID"
+    category: "Announcements"
+    categoryId: "YOUR_CATEGORY_ID"
+    mapping: "pathname"
+    strict: "0"
+    reactionsEnabled: "1"
+    emitMetadata: "0"
+    inputPosition: "bottom"
+    lang: "en"
+    lightTheme: "light"
+    darkTheme: "dark_dimmed"
+
+menus:
+  main:
+    - name: Home
+      pageRef: /
+      weight: 10
+    - name: Stories
+      pageRef: /stories/
+      weight: 20
+    - name: Lore
+      pageRef: /lore/
+      weight: 30
+    - name: Articles
+      pageRef: /articles/
+      weight: 40
+    - name: Notes
+      pageRef: /notes/
+      weight: 50
+    - name: Archives
+      pageRef: /archives/
+      weight: 60
+    - name: Tags
+      pageRef: /tags/
+      weight: 70
+    - name: Series
+      pageRef: /series/
+      weight: 80
+    - name: About
+      pageRef: /about/
+      weight: 90

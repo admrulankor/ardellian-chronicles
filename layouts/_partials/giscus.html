@@ -1,0 +1,36 @@
+{{- $g := site.Params.giscus -}}
+{{- if $g.enabled -}}
+  <section id="comments" class="mt-14 pt-8 border-t border-neutral-200 dark:border-neutral-800">
+    <h2 class="font-display text-2xl mb-6 text-neutral-900 dark:text-white">Discussion</h2>
+    <div
+      id="giscus-container"
+      data-light-theme="{{ $g.lightTheme | default "light" }}"
+      data-dark-theme="{{ $g.darkTheme | default "dark_dimmed" }}"
+    ></div>
+    <script>
+      (() => {
+        const container = document.getElementById("giscus-container");
+        if (!container) return;
+        const isDark = document.documentElement.classList.contains("dark");
+        const script = document.createElement("script");
+        script.src = "https://giscus.app/client.js";
+        script.async = true;
+        script.crossOrigin = "anonymous";
+        script.dataset.repo = {{ $g.repo | jsonify }};
+        script.dataset.repoId = {{ $g.repoId | jsonify }};
+        script.dataset.category = {{ $g.category | jsonify }};
+        script.dataset.categoryId = {{ $g.categoryId | jsonify }};
+        script.dataset.mapping = {{ ($g.mapping | default "pathname") | jsonify }};
+        script.dataset.strict = {{ ($g.strict | default "0") | jsonify }};
+        script.dataset.reactionsEnabled = {{ ($g.reactionsEnabled | default "1") | jsonify }};
+        script.dataset.emitMetadata = {{ ($g.emitMetadata | default "0") | jsonify }};
+        script.dataset.inputPosition = {{ ($g.inputPosition | default "bottom") | jsonify }};
+        script.dataset.lang = {{ ($g.lang | default "en") | jsonify }};
+        script.dataset.theme = isDark ? container.dataset.darkTheme : container.dataset.lightTheme;
+        container.appendChild(script);
+      })();
+    </script>
+  </section>
+{{- else -}}
+  <!-- Giscus comments disabled: enable and configure params.giscus in hugo.yaml -->
+{{- end -}}

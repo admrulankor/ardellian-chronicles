@@ -1,0 +1,17 @@
+{{- if gt .Paginator.TotalPages 1 -}}
+  <nav aria-label="Pagination" class="mt-10 pt-6 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-sm">
+    <div>
+      {{- if .Paginator.HasPrev -}}
+        <a href="{{ .Paginator.Prev.URL }}" class="font-medium text-neutral-700 dark:text-neutral-300 hover:text-brand transition-colors">&larr; Newer</a>
+      {{- end -}}
+    </div>
+    <span class="text-neutral-500 dark:text-neutral-400">
+      Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}
+    </span>
+    <div>
+      {{- if .Paginator.HasNext -}}
+        <a href="{{ .Paginator.Next.URL }}" class="font-medium text-neutral-700 dark:text-neutral-300 hover:text-brand transition-colors">Older &rarr;</a>
+      {{- end -}}
+    </div>
+  </nav>
+{{- end -}}

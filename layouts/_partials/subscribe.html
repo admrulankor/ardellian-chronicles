@@ -1,0 +1,36 @@
+{{- with site.Params.buttondown.username -}}
+  <form
+    action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}"
+    method="post"
+    target="popupwindow"
+    class="flex items-center gap-2"
+  >
+    <label for="bd-email" class="sr-only">Email address</label>
+    <input
+      id="bd-email"
+      type="email"
+      name="email"
+      required
+      placeholder="you@example.com"
+      class="px-3 py-1.5 text-sm rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400"
+    >
+    <button
+      type="submit"
+      class="px-3.5 py-1.5 text-sm font-medium rounded-lg bg-brand hover:bg-brand-hover text-white transition-colors cursor-pointer"
+    >
+      Subscribe
+    </button>
+  </form>
+{{- else -}}
+  <a
+    href="{{ "index.xml" | relURL }}"
+    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:border-brand hover:text-brand transition-colors"
+  >
+    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 11a9 9 0 0 1 9 9" />
+      <path d="M4 4a16 16 0 0 1 16 16" />
+      <circle cx="5" cy="19" r="1" fill="currentColor" />
+    </svg>
+    <span>Subscribe via RSS</span>
+  </a>
+{{- end -}}

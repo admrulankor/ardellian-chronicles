@@ -1,0 +1,44 @@
+{{ define "main" }}
+  <section class="max-w-3xl mx-auto px-6 py-12">
+    <header class="pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <p class="text-xs font-semibold uppercase tracking-wider text-brand-hover dark:text-brand mb-2">
+        {{ .Data.Singular | title }}
+      </p>
+      <div class="flex items-center justify-between gap-4">
+        <h1 class="font-display text-4xl sm:text-5xl text-neutral-950 dark:text-white">{{ .Title }}</h1>
+        {{- with .OutputFormats.Get "RSS" -}}
+          <a href="{{ .RelPermalink }}" class="text-xs font-medium px-2.5 py-1 rounded-md border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:border-brand hover:text-brand transition-colors">
+            RSS
+          </a>
+        {{- end -}}
+      </div>
+    </header>
+
+    {{- if eq .Data.Singular "series" -}}
+      {{- $pages := .Pages.ByDate -}}
+      <ol class="mt-6 space-y-6">
+        {{- range $idx, $p := $pages -}}
+          <li class="pb-6 border-b border-neutral-200 dark:border-neutral-800 last:border-b-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              Part {{ add $idx 1 }} &middot; {{ $p.CurrentSection.Title }} &middot; {{ $p.Date.Format "Jan 2, 2006" }}
+            </span>
+            <h2 class="mt-1 font-display text-2xl text-neutral-950 dark:text-white">
+              <a href="{{ $p.RelPermalink }}" class="hover:text-brand transition-colors">{{ $p.Title }}</a>
+            </h2>
+            {{- with $p.Summary -}}
+              <p class="mt-2 text-neutral-600 dark:text-neutral-400">{{ . | plainify }}</p>
+            {{- end -}}
+          </li>
+        {{- end -}}
+      </ol>
+    {{- else -}}
+      <div class="mt-4">
+        {{- $paginator := .Paginate .Pages -}}
+        {{- range $paginator.Pages -}}
+          {{- partial "post-card.html" . -}}
+        {{- end -}}
+      </div>
+      {{- partial "pagination.html" . -}}
+    {{- end -}}
+  </section>
+{{ end }}

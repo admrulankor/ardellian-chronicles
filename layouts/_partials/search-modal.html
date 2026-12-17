@@ -1,0 +1,32 @@
+<div id="search-modal" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="search-modal-label">
+  <div data-search-backdrop class="fixed inset-0 bg-black/55 backdrop-blur-xs"></div>
+
+  <div class="relative max-w-2xl mx-auto mt-16 sm:mt-24 px-4">
+    <div class="bg-white dark:bg-neutral-900 rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-neutral-200 dark:border-neutral-800">
+        <svg class="w-5 h-5 text-neutral-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+        <label id="search-modal-label" for="modal-search-input" class="sr-only">Search Ardellian Chronicles</label>
+        <input
+          id="modal-search-input"
+          type="search"
+          data-modal-search-input
+          placeholder="Search posts, tags, series..."
+          autocomplete="off"
+          class="w-full bg-transparent text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none text-base"
+        >
+        <button
+          type="button"
+          data-search-close
+          class="text-xs px-2 py-1 rounded border border-neutral-200 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
+        >
+          Esc
+        </button>
+      </div>
+
+      <div data-modal-search-results class="hidden max-h-[60vh] overflow-y-auto"></div>
+    </div>
+  </div>
+</div>

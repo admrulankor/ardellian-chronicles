@@ -1,0 +1,61 @@
+{{ define "main" }}
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <header class="pb-6 border-b border-neutral-200 dark:border-neutral-800">
+      <h1 class="font-display text-4xl sm:text-5xl text-neutral-950 dark:text-white">{{ .Title }}</h1>
+      <p class="mt-2 text-neutral-600 dark:text-neutral-400">
+        {{- if eq .Data.Plural "tags" -}}
+          Browse chronicles by topic and lore keyword.
+        {{- else -}}
+          Multi-part story arcs and lore primers.
+        {{- end -}}
+      </p>
+    </header>
+
+    {{- if eq .Data.Plural "tags" -}}
+      {{- $terms := .Data.Terms.Alphabetical -}}
+      {{- if gt (len $terms) 0 -}}
+        {{- $min := 999999 -}}
+        {{- $max := 0 -}}
+        {{- range $terms -}}
+          {{- if lt .Count $min }}{{ $min = .Count }}{{ end -}}
+          {{- if gt .Count $max }}{{ $max = .Count }}{{ end -}}
+        {{- end -}}
+
+        <div class="mt-10 flex flex-wrap items-baseline gap-x-5 gap-y-3 leading-relaxed">
+          {{- range $terms -}}
+            {{- $weight := 0.5 -}}
+            {{- if gt $max $min -}}
+              {{- $weight = div (float (sub .Count $min)) (float (sub $max $min)) -}}
+            {{- end -}}
+            {{- $size := add 0.95 (mul $weight 1.15) -}}
+            <a
+              href="{{ .Page.RelPermalink }}"
+              style="font-size: {{ printf "%.2frem" $size }};"
+              class="inline-flex items-baseline gap-1 text-neutral-800 dark:text-neutral-200 hover:text-brand dark:hover:text-brand transition-colors"
+            >
+              <span class="font-medium">{{ .Page.LinkTitle }}</span>
+              <sup class="text-xs text-neutral-400 dark:text-neutral-500 font-normal">{{ .Count }}</sup>
+            </a>
+          {{- end -}}
+        </div>
+      {{- else -}}
+        <p class="mt-8 text-neutral-600 dark:text-neutral-400">No tags yet.</p>
+      {{- end -}}
+    {{- else -}}
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {{- range .Data.Terms.Alphabetical -}}
+          <a href="{{ .Page.RelPermalink }}" class="group block rounded-xl border border-neutral-200 dark:border-neutral-800 p-5 hover:border-brand transition-colors">
+            <h2 class="font-display text-2xl text-neutral-950 dark:text-white group-hover:text-brand transition-colors">
+              {{ .Page.LinkTitle }}
+            </h2>
+            <p class="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400">
+              {{ .Count }} {{ cond (eq .Count 1) "entry" "entries" }}
+            </p>
+          </a>
+        {{- else -}}
+          <p class="text-neutral-600 dark:text-neutral-400">No series yet.</p>
+        {{- end -}}
+      </div>
+    {{- end -}}
+  </section>
+{{ end }}
