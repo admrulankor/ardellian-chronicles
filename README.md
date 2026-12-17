@@ -76,8 +76,8 @@ This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.t
   ```
 - **Online Hosting with TinaCloud (Free Tier) + GitHub Pages:**
   1. Sign in at [app.tina.io](https://app.tina.io/) (free personal tier) and connect `admrulankor/ardellian-chronicles`.
-  2. In TinaCloud **Project Settings → Site URL(s)**, add your GitHub Pages URL (e.g., `https://admrulankor.github.io/ardellian-chronicles` or your custom domain).
-  3. In GitHub **Settings → Secrets and variables → Actions**, add two repository secrets:
-     - `TINA_CLIENT_ID` — your TinaCloud Client ID
-     - `TINA_TOKEN` — your TinaCloud Read-Only Content Token
-  4. Push to `main`. `.github/workflows/hugo.yml` automatically passes `PAGES_BASE_PATH` and builds `<site-url>/admin/index.html` onto GitHub Pages. (Without those secrets, GitHub Pages builds skip `/admin/` cleanly.)
+  2. In TinaCloud **Project Settings → Site URL(s)**, add your GitHub Pages URL (e.g., `https://ardell.rulankor.my.id`, or `http://ardell.rulankor.my.id` before HTTPS is enabled).
+  3. In GitHub **Settings → Secrets and variables → Actions** (either Repository or the `github-pages` Environment):
+     - Add `TINA_CLIENT_ID` (Variable or Secret) — your TinaCloud Client ID
+     - Add `TINA_TOKEN` (Secret) — your TinaCloud Read-Only Content Token
+  4. Push to `main`. `.github/workflows/hugo.yml` automatically passes `PAGES_BASE_PATH` and builds `<site-url>/admin/index.html` onto GitHub Pages. (Without those values, GitHub Pages builds skip `/admin/` cleanly.)

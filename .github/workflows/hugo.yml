@@ -21,6 +21,7 @@ defaults:
 
 jobs:
   build:
+    environment: github-pages
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.172.3
@@ -54,7 +55,7 @@ jobs:
 
       - name: Build TinaCMS admin
         env:
-          TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
+          TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID || vars.TINA_CLIENT_ID }}
           TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
           TINA_BRANCH: ${{ github.ref_name }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -62,7 +63,7 @@ jobs:
           if [ -n "$TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then
             npx tinacms build
           else
-            echo "Skipping TinaCMS build (set TINA_CLIENT_ID and TINA_TOKEN repository secrets to enable online /admin/)"
+            echo "Skipping TinaCMS build (set TINA_CLIENT_ID and TINA_TOKEN in Repository or github-pages Environment secrets/variables)"
           fi
 
       - name: Build with Hugo
