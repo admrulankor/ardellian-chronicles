@@ -80,4 +80,4 @@ This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.t
   3. In GitHub **Settings → Secrets and variables → Actions** (either Repository or the `github-pages` Environment):
      - Add `TINA_CLIENT_ID` (Variable or Secret) — your TinaCloud Client ID
      - Add `TINA_TOKEN` (Secret) — your TinaCloud Read-Only Content Token
-  4. Push to `main`. `.github/workflows/hugo.yml` automatically passes `PAGES_BASE_PATH` and builds `<site-url>/admin/index.html` onto GitHub Pages. (Without those values, GitHub Pages builds skip `/admin/` cleanly.)
+  4. Push to `main` (including `tina/tina-lock.json` — whenever you edit `tina/config.ts`, run `npm.cmd run dev` to regenerate `tina/tina-lock.json` and commit/push it so TinaCloud can index your schema). `.github/workflows/hugo.yml` automatically passes `PAGES_BASE_PATH` and builds `<site-url>/admin/index.html` onto GitHub Pages. (Without those values, GitHub Pages builds skip `/admin/` cleanly.)
