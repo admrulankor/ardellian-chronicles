@@ -2,29 +2,26 @@
 title: About
 ---
 
-## ...the Setting
+A man stands unclothed at a Fairhaven bus stop with both hands tucked into his pockets. Down the avenue, a radio repairman dials the municipal brain to argue a parking ticket—and gets greeted by name. Upstairs above his shop, six men who haven't looked past thirty in eighty years are still deciding whether to fly an imaginary starship home.
 
-**Ardellian Chronicles** explores the world of **Ardell** (orbiting Helion) and its partner world **Novara** (orbiting Vesper)—a two-world federation living in the optimistic early decades of commercial faster-than-light saucer liner service.
+Across the avenue, a television set promises family holidays under another sun: bring your own flying saucer, and the atomic ferry will carry it across the stars while you dine and dance aboard.
 
-The look and sound of the setting draw on **optimistic 1950s atompunk**: television announcers pitching interstellar family holidays, neighborhood radio repair shops, telephone booths aboard atomic liners, and glowing mint-green computational crystals mounted at the apex of every saucer dome. At the opening of the chronicles, the public expects to meet fellow Ardellians at the other end of every crossing and does not yet know that any other intelligent species exist.
+This is **Ardell**—and, one crossing away beneath Vesper, **Novara**. At first glance, it is a bright, chrome-rimmed tomorrow where nobody stopped believing the advertisements. Look a little closer, and almost none of the rules underneath belong to our world.
 
-Beneath that familiar mid-century rhythm lies a distinctly Ardellian society:
+## What the Brochures Leave Out
 
-- **Agelessness and clonewombs:** Ardellians have one biological sex (`he`/`him`), stop aging at thirty standard years, and commission sons through clonewomb family development centers before raising them at home.
-- **Everyday nudity and four-portal pockets:** Ardellians go unclothed at home, at work, in public, and out in the quantum vacuum—carrying everyday items inside a personal storage dimension accessed through four invisible portals on the flanks and upper thighs.
-- **Electronic brains and Consensus:** Lab-grown computational crystals power municipal memory banks reached by telephone, translate thought into flight aboard flying saucers, and host voluntary collective minds for both ship crews and centuries-long experiential fiction serials.
+- Why a mortician has to empty a dead man's pockets before the pockets vanish.
+- How a father commissions a son on convenient monthly installments—and why a citizen can outlive the neighborhood dialect he grew up speaking.
+- What happens when a crew links into the mint-green crystal at the apex of a saucer dome and stops being separate people until landing.
+- How a passenger can step barefoot onto a liner's open promenade between stars, watch a second sun rise, and still ring the purser from a telephone booth before dinner.
+- What waits past the scheduled routes for a federation that still assumes every crossing ends with fellow Ardellians at the ramp.
 
-## ...the Archive
+## Pick a Door
 
-Entries are organized into four streams:
+No briefing is required. Eavesdrop in [Stories](/stories/), pry into the dossiers in [Lore](/lore/), read the craft essays in [Articles](/articles/), or skim the dispatches in [Notes](/notes/). If you'd rather take the official tour first, start with [Welcome to Ardell!](/lore/welcome-to-ardell/).
 
-- **[Stories](/stories/)** — Fiction set in Fairhaven, aboard atomic liners, and across the Helion–Vesper routes.
-- **[Lore](/lore/)** — Worldbuilding dossiers on Ardellian biology, language, electronic brains, Consensus, and spacecraft.
-- **[Articles](/articles/)** — Essays on the setting's aesthetic and creative foundations.
-- **[Notes](/notes/)** — Quick dispatches and reference notes.
+Or skip the itinerary: browse the [Archives](/archives/), follow a thread through [Series](/series/) or the [Tag Cloud](/tags/), or roll the die in the header for a [random entry](/random/).
 
-You can browse everything chronologically in the [Archives](/archives/), explore topics through the [Tag Cloud](/tags/), follow multi-part arcs in [Series](/series/), or jump straight to a random entry with the die icon in the header.
+---
 
-## ...the Author
-
-Maintained by **Admiral Rulankor**. New chronicles and worldbuilding dossiers are published here as they are written; you can subscribe via [RSS](/index.xml).
+Curated by **Admiral Rulankor**. New chronicles arrive as they're written—follow along via [RSS](/index.xml).
