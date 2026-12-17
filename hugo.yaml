@@ -77,7 +77,7 @@ related:
 params:
   author: Admiral Rulankor
   tagline: Where tomorrow warps
-  description: Science fiction stories, worldbuilding lore, articles, and notes from the Ardellian Chronicles.
+  description: Optimistic 1950s atompunk stories, lore, articles, and notes set across Ardell, Novara, and the Helion–Vesper federation.
   # Optional path under static/ (e.g. "images/hero.jpg"); leave empty for default banner
   heroImage: ""
   mainSections:

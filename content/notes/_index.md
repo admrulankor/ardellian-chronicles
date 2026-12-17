@@ -1,4 +1,4 @@
 ---
 title: Notes
 ---
-Short dispatches, worldbuilding fragments, and site updates.
+Brief dispatches, in-universe fragments, and field notes from the Helion–Vesper federation.

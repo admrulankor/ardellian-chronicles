@@ -1,4 +1,4 @@
 ---
 title: Stories
 ---
-Fiction and serialized narratives set across the Ardellian Chronicles.
+Stories set across Ardell, Novara, Fairhaven, and the atomic saucer routes between Helion and Vesper.

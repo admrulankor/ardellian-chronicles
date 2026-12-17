@@ -1,4 +1,4 @@
 ---
 title: Lore
 ---
-Worldbuilding, history, polities, technologies, and cosmology of Ardell.
+Worldbuilding dossiers on Ardellian society, electronic brains, Consensus flight, saucer liners, and life in the aether.
