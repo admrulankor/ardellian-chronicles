@@ -17,7 +17,7 @@
 
   <script>
     (() => {
-      const indexUrl = document.body?.dataset?.searchIndex || {{ "index.json" | relURL | jsonify }};
+      const indexUrl = document.body?.dataset?.searchIndex || {{ "index.json" | relURL }};
       fetch(indexUrl)
         .then((res) => res.json())
         .then((items) => {
@@ -28,10 +28,10 @@
               return;
             }
           }
-          window.location.replace({{ "archives/" | relURL | jsonify }});
+          window.location.replace({{ "archives/" | relURL }});
         })
         .catch(() => {
-          window.location.replace({{ "archives/" | relURL | jsonify }});
+          window.location.replace({{ "archives/" | relURL }});
         });
     })();
   </script>
