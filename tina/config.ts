@@ -101,6 +101,15 @@ export default defineConfig({
       publicFolder: "static",
     },
   },
+  search: {
+    tina: {
+      indexerToken: process.env.TINA_SEARCH_TOKEN,
+      stopwordLanguages: ["eng"],
+      fuzzyEnabled: true,
+    },
+    indexBatchSize: 100,
+    maxSearchIndexFieldLength: 200,
+  },
   schema: {
     collections: [
       {
