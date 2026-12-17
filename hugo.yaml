@@ -90,11 +90,11 @@ params:
     username: ""
   giscus:
     # Set enabled: true and replace placeholders with values from https://giscus.app
-    enabled: false
-    repo: "YOUR_GITHUB_USER/YOUR_REPO"
-    repoId: "YOUR_REPO_ID"
+    enabled: true
+    repo: "admrulankor/ardellian-chronicles"
+    repoId: "R_kgDOWXFzEA"
     category: "Announcements"
-    categoryId: "YOUR_CATEGORY_ID"
+    categoryId: "DIC_kwDOWXFzEM4DNs-L"
     mapping: "pathname"
     strict: "0"
     reactionsEnabled: "1"
