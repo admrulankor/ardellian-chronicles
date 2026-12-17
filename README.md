@@ -60,3 +60,24 @@ Useful front matter options:
 1. Push this repository to GitHub on the `main` branch.
 2. In your repository **Settings → Pages**, set **Source** to **GitHub Actions**.
 3. Update `baseURL` in `hugo.yaml` to match your GitHub Pages URL (or let `.github/workflows/hugo.yml` pass `base_url` automatically during CI builds).
+
+## TinaCMS
+
+This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.ts` for all four collections (`Stories`, `Lore`, `Articles`, `Notes`) plus the `About` page:
+
+- **Local visual editing (no cloud account or MongoDB required):**
+  ```powershell
+  npm.cmd run dev
+  ```
+  Then open `http://localhost:1313/admin/index.html`. Edits write directly to your local Markdown files under `content/` and images under `static/images/`.
+- **Plain Hugo dev server (without Tina):**
+  ```powershell
+  npm.cmd run dev:hugo
+  ```
+- **Online Hosting with TinaCloud (Free Tier) + GitHub Pages:**
+  1. Sign in at [app.tina.io](https://app.tina.io/) (free personal tier) and connect `admrulankor/ardellian-chronicles`.
+  2. In TinaCloud **Project Settings → Site URL(s)**, add your GitHub Pages URL (e.g., `https://admrulankor.github.io/ardellian-chronicles` or your custom domain).
+  3. In GitHub **Settings → Secrets and variables → Actions**, add two repository secrets:
+     - `TINA_CLIENT_ID` — your TinaCloud Client ID
+     - `TINA_TOKEN` — your TinaCloud Read-Only Content Token
+  4. Push to `main`. `.github/workflows/hugo.yml` automatically passes `PAGES_BASE_PATH` and builds `<site-url>/admin/index.html` onto GitHub Pages. (Without those secrets, GitHub Pages builds skip `/admin/` cleanly.)

@@ -1,8 +1,12 @@
 ---
 title: "Field Note: Four Portals, One Pocket, and Walking in the Aether"
 date: 2026-11-20T10:00:00+07:00
+draft: false
 author: Admiral Rulankor
 summary: "Quick reference notes on Ardellian storage dimensions, everyday nudity, vacuum endurance, and what happens to a man's pockets after death."
+startHere: false
+startHereWeight: 0
+toc: false
 tags:
   - notes
   - pockets
@@ -10,6 +14,7 @@ tags:
   - daily-life
   - agelessness
   - resonance
+series: []
 ---
 
 A man waits naked at a bus stop with both hands in his pockets. Beside him, a neighbor wears a wrist pouch and a mechanic rests a hand on a low-slung tool belt holding wrenches too large to pass through a portal.

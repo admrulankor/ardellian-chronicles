@@ -1,6 +1,7 @@
 ---
 title: "Electronic Brains and Memory Banks"
 date: 2026-12-12T10:00:00+07:00
+draft: false
 author: Admiral Rulankor
 summary: "How a hand-sized mint-green computational crystal fills a cooled room, runs Fairhaven's records, and answers a household telephone."
 startHere: true

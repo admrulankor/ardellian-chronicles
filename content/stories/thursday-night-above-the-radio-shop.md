@@ -1,10 +1,12 @@
 ---
 title: "Thursday Night Above the Radio Shop"
 date: 2026-12-04T10:00:00+07:00
+draft: false
 author: Admiral Rulankor
 summary: "Six friends in Fairhaven have spent eighty years flying an invented starship above Kit's radio shop—and tonight they have to decide whether to bring it home."
 startHere: true
 startHereWeight: 4
+toc: false
 tags:
   - fiction
   - consensus
