@@ -4,8 +4,6 @@ date: 2026-11-20T10:00:00+07:00
 draft: false
 author: Admiral Rulankor
 summary: "Quick reference notes on Ardellian storage dimensions, everyday nudity, vacuum endurance, and what happens to a man's pockets after death."
-startHere: false
-startHereWeight: 0
 toc: false
 tags:
   - notes

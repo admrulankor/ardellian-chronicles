@@ -39,16 +39,6 @@ const postFields: TinaField[] = [
   },
   {
     type: "boolean",
-    name: "startHere",
-    label: "Pin to Start here",
-  },
-  {
-    type: "number",
-    name: "startHereWeight",
-    label: "Start here order",
-  },
-  {
-    type: "boolean",
     name: "toc",
     label: "Show Table of Contents",
   },
@@ -76,8 +66,6 @@ const defaultPostItem = () => ({
   date: new Date().toISOString(),
   draft: true,
   author: "Admiral Rulankor",
-  startHere: false,
-  startHereWeight: 0,
   toc: false,
   tags: [],
   series: [],
@@ -183,6 +171,56 @@ export default defineConfig({
             name: "body",
             label: "Body",
             isBody: true,
+          },
+        ],
+      },
+      {
+        name: "startHere",
+        label: "Start Here",
+        path: "data",
+        format: "yaml",
+        match: {
+          include: "start_here",
+        },
+        ui: {
+          allowedActions: {
+            create: false,
+            delete: false,
+          },
+        },
+        fields: [
+          {
+            type: "object",
+            name: "items",
+            label: "Posts",
+            list: true,
+            openFormOnCreate: true,
+            ui: {
+              itemProps: (item) => {
+                const postPath = typeof item?.post === "string" ? item.post : "";
+                return {
+                  label: postPath
+                    ? postPath.replace(/^content\//, "").replace(/\.md$/, "")
+                    : "Select a post",
+                };
+              },
+            },
+            fields: [
+              {
+                type: "reference",
+                name: "post",
+                label: "Post",
+                collections: ["stories", "lore", "articles", "notes"],
+                ui: {
+                  optionComponent: (props, _internalSys) => {
+                    const title = typeof props?.title === "string" ? props.title : "";
+                    return title
+                      ? `${title} (${_internalSys.filename})`
+                      : _internalSys.filename;
+                  },
+                },
+              },
+            ],
           },
         ],
       },

@@ -4,8 +4,6 @@ date: 2026-11-28T10:00:00+07:00
 draft: false
 author: Admiral Rulankor
 summary: "Why 1950s civic optimism, classic saucer silhouettes, and unhurried domestic details make an ageless interstellar society feel lived-in."
-startHere: false
-startHereWeight: 0
 toc: true
 tags:
   - worldbuilding

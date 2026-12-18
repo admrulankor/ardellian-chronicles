@@ -43,7 +43,7 @@ hugo new notes/my-note.md
 
 Useful front matter options:
 
-- `startHere: true` & `startHereWeight: 1` — pins the entry to the homepage **Start here** sidebar.
+- `data/start_here.yaml` (or the **Start Here** collection in TinaCMS) — curates and orders the entries shown in the homepage **Start here** sidebar.
 - `series: ["Series Name"]` — groups entries into a numbered reading sequence.
 - `tags: ["tag1", "tag2"]` — populates the weighted tag cloud and **Related Chronicles**.
 - `toc: true` — displays an expandable Table of Contents on the post page.
@@ -63,7 +63,7 @@ Useful front matter options:
 
 ## TinaCMS
 
-This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.ts` for all four collections (`Stories`, `Lore`, `Articles`, `Notes`) plus the `About` page:
+This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.ts` for all four collections (`Stories`, `Lore`, `Articles`, `Notes`), the `About` page, and the `Start Here` list:
 
 - **Local visual editing (no cloud account or MongoDB required):**
   ```powershell

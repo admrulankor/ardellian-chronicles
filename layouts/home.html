@@ -35,7 +35,21 @@
 
   {{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections -}}
   {{- $latest := index $posts 0 -}}
-  {{- $startHere := sort (where $posts "Params.startHere" true) "Params.startHereWeight" "asc" -}}
+  {{- $startHere := slice -}}
+  {{- range hugo.Data.start_here.items -}}
+    {{- $ref := "" -}}
+    {{- if reflect.IsMap . -}}
+      {{- $ref = .post -}}
+    {{- else -}}
+      {{- $ref = . -}}
+    {{- end -}}
+    {{- if $ref -}}
+      {{- $path := $ref | strings.TrimPrefix "./" | strings.TrimPrefix "/" | strings.TrimPrefix "content/" -}}
+      {{- with site.GetPage $path -}}
+        {{- $startHere = $startHere | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
   {{- $recent := after 1 $posts | first 6 -}}
 
   <!-- Two-Column Body (matches mockup) -->
@@ -106,7 +120,7 @@
           </ul>
         {{- else -}}
           <p class="text-sm text-neutral-600 dark:text-neutral-400">
-            Mark posts with <code>startHere: true</code> in front matter to feature them here.
+            Add posts to <code>data/start_here.yaml</code> (or the <strong>Start Here</strong> collection in TinaCMS) to feature them here.
           </p>
         {{- end -}}
       </section>

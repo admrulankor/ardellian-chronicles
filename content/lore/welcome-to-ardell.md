@@ -4,8 +4,6 @@ date: 2026-12-16T10:00:00+07:00
 draft: false
 author: Admiral Rulankor
 summary: "An introduction to Ardell and Novara—the optimistic 1950s atompunk federation of saucer liners, memory banks, Consensus flight, and ageless citizens."
-startHere: true
-startHereWeight: 1
 toc: true
 tags:
   - ardell
