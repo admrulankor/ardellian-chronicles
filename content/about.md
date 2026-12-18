@@ -4,7 +4,7 @@ title: About
 
 A man stands unclothed at a Fairhaven bus stop with both hands tucked into his pockets. Down the avenue, a radio repairman dials the municipal brain to argue a parking ticket—and gets greeted by name. Upstairs above his shop, six men who haven't looked past thirty in eighty years are still deciding whether to fly an imaginary starship home.
 
-Across the avenue, a television set promises family holidays under another sun: bring your own flying saucer, and the atomic ferry will carry it across the stars while you dine and dance aboard.
+Across the avenue, a television set promises family holidays under another sun: bring your own gyro, and the atomic ferry will carry it across the stars while you dine and dance aboard.
 
 This is **Ardell**—and, one crossing away beneath Vesper, **Novara**. At first glance, it is a bright, chrome-rimmed tomorrow where nobody stopped believing the advertisements. Look a little closer, and almost none of the rules underneath belong to our world.
 
@@ -12,7 +12,7 @@ This is **Ardell**—and, one crossing away beneath Vesper, **Novara**. At first
 
 - Why a mortician has to empty a dead man's pockets before the pockets vanish.
 - How a father commissions a son on convenient monthly installments—and why a citizen can outlive the neighborhood dialect he grew up speaking.
-- What happens when a crew links into the mint-green crystal at the apex of a saucer dome and stops being separate people until landing.
+- What happens when a crew links into the mint-green crystal at the apex of a gyro dome and stops being separate people until landing.
 - How a passenger can step barefoot onto a liner's open promenade between stars, watch a second sun rise, and still ring the purser from a telephone booth before dinner.
 - What waits past the scheduled routes for a federation that still assumes every crossing ends with fellow Ardellians at the ramp.
 

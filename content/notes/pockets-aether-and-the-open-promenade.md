@@ -4,6 +4,8 @@ date: 2026-11-20T10:00:00+07:00
 draft: false
 author: Admiral Rulankor
 summary: "Quick reference notes on Ardellian storage dimensions, everyday nudity, vacuum endurance, and what happens to a man's pockets after death."
+startHere: false
+startHereWeight: 0
 toc: false
 tags:
   - notes
@@ -15,16 +17,28 @@ tags:
 series: []
 ---
 
-A man waits naked at a bus stop with both hands in his pockets. Beside him, a neighbor wears a wrist pouch and a mechanic rests a hand on a low-slung tool belt holding wrenches too large to pass through a portal.
+A man waits naked at a bus stop with both hands in his pockets. The men beside him are dressed much the same: one wears a wrist pouch, and a mechanic rests a hand on a low-slung tool belt holding wrenches too large to pass through a portal.
 
 ## Pockets Without Clothes
 
-- **Four portals, one space:** An Ardellian develops four skin-level portals—one at each flank and one at the outside of each upper thigh—that open invisibly at will into a single personal storage dimension (`~4–12 liters` for an adult).
-- **Physical constraints:** An object must fit through a portal, and its weight and inertia still affect the carrier. When all four portals close, the dimension retains its atmosphere even in vacuum.
-- **Functional dress:** Everyday nudity implies no intimacy; aprons, neckband microphones, tool belts, and ceremonial dress remain practical or personal choices.
+- **Four portals, one space:** An Ardellian has four portals—one at each flank and one at the outside of each upper thigh—that open at will just above the skin with no visible edge, glow, or distortion. Fingers vanish as they cross the plane; a man can reach in up to his elbow without touching his thigh while the skin stays intact.
+- **One private dimension:** All four portals lead into a single personal storage dimension (`~4–12 liters` working estimate for an adult) that develops in the clonewomb and grows with the boy. Two men with identical DNA each have their own dimension. A passenger who slips his ticket into his left thigh pocket can later reach through his right flank pocket, feel past his gyro keys, and hand the ticket to the steward while his son sleeps in his left arm.
+- **Physical constraints:** An object must fit through a portal, and its weight and inertia still affect the carrier. When all four portals close, the dimension retains its atmosphere even in vacuum. How the body sustains the dimension—and whether the Resonance plays a role—remain open questions.
+- **Functional dress and ornament:** All Ardellians prefer nudity at home, at work, in public, and out in the aether; everyday nudity implies no intimacy. Protective aprons, neckband microphones, tool belts, wrist pouches, and ceremonial dress signal trade or personal taste the way clothes might elsewhere.
 
-## Vacuum Excursions and Afterlife
+## Vacuum Excursions and the Open Promenade
 
-In **Aetheria**, the **aether** is the quantum vacuum. An Ardellian body maintains internal pressure, protects exposed tissues, regulates heat during ordinary excursions, and draws on stored oxygen—but survival still depends on replenishing oxygen and returning to shelter before drifting out of reach.
+In **Aetheria**, the **aether** is the quantum vacuum. An Ardellian can step outside without a pressure suit: his body maintains internal pressure, protects exposed tissues, regulates heat during ordinary excursions, and draws on stored oxygen. Exact endurance limits, radiation tolerance, and any role of the Resonance remain undecided.
 
-When bodily death occurs—through severe injury, asphyxiation, poisoning, disease, or rare grief-induced decline—a man's consciousness persists individually in the **Resonance**, while his storage dimension remains with his body until it destabilizes and releases its contents. Before decomposition sets in, a mortician empties the pockets and logs every item for the family.
+Survival still depends on replenishing oxygen and getting back to shelter. Aboard an atomic liner's open promenade, passengers wear headsets, clip tethers to a continuous rail track, follow illuminated paths back to airlocks and oxygen stations, and cross unpressurized gangways between docked craft. A mechanic or passenger caught in a loose freight pod can survive a sudden loss of cabin pressure and still die if the liner drifts beyond rescue range before his oxygen runs out.
+
+## Bodily Death, Resonance, and Empty Pockets
+
+Severe injury, prolonged oxygen deprivation, starvation, environmental extremes, certain diseases, or poisoning can kill an Ardellian. In rare cases, overwhelming grief or trauma weakens the bond between consciousness and body—a decline physicians treat as a serious illness from which a man can recover, though it can also prove fatal.
+
+After bodily death, a man's consciousness persists individually in the **Resonance**. Instruments—such as those at the Helion Institute of Atomic Research—still register a distinctive post-mortem signal, inspiring headlines in *Science Tomorrow* asking whether future clonewombs might grow a thirty-year-old body from a dead man's template and bring him home. No factory offers such a service, and no return has been demonstrated.
+
+> *"WILL DEATH BE CONQUERED IN OUR LIFETIME? An instrument at the Helion Institute of Atomic Research still registers a dead man's signal. Could tomorrow's clonewombs bring our loved ones home?"*
+> — *Science Tomorrow*
+
+Meanwhile, the deceased man's storage dimension stays with his body until it destabilizes and releases its contents into ordinary space, so a mortician empties the pockets and logs every item for the family before decomposition sets in. A newborn clone inherits none of his father's memories, so a face alone could never prove a man returned—if the original man ever does come back, he will remember what he put in his pockets, and his new body's pockets will be empty.
