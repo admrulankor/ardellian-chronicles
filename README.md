@@ -4,7 +4,7 @@ A custom Hugo + Tailwind CSS v4.3 worldbuilding and fiction site inspired by [el
 
 ## Features
 
-- **Custom Responsive Layout:** Purple header bar (`Momo Trust Display` + `Noto Sans` with `salt` / `ss01` stylistic alternates), full-width hero banner with Fuse.js search, full-text `Latest post` alongside `Start here` and `Latest posts` sidebar.
+- **Custom Responsive Layout:** Purple header bar (`Momo Trust Display` + self-hosted `Noto Sans` variable fonts with `salt` / `ss04` / `ss01` stylistic alternates), full-width hero banner with Fuse.js search, full-text `Latest post` alongside `Start here` and `Latest posts` sidebar.
 - **Sections & Taxonomies:** `stories`, `lore`, `articles`, and `notes`, organized with a weighted `tags` cloud and ordered `series` navigation.
 - **Theme Support:** Light / Dark / System toggle in the top bar and drawer, plus `<meta name="color-scheme">` and `<meta name="darkreader-lock">` for Dark Reader compatibility.
 - **Client-side Search & Random Post:** Bundled Fuse.js full-text search (`/index.json`) and `/random/` post redirect.

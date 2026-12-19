@@ -6,25 +6,32 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
- * Note on Noto Sans stylistic alternate 1 ("Noto IKEA"):
- * Google Fonts' automatic subsetting may strip OpenType `salt` / `ss01` tables
- * from Noto Sans. If you notice standard glyphs instead of the Noto IKEA
- * alternates, drop the full `NotoSans-Variable.woff2` from
- * notofonts/latin-greek-cyrillic into `static/fonts/` and add an @font-face rule:
- *
- * @font-face {
- *   font-family: "Noto Sans";
- *   src: url("/fonts/NotoSans-Variable.woff2") format("woff2");
- *   font-weight: 100 900;
- *   font-style: normal;
- *   font-display: swap;
- * }
+/* Self-hosted Noto Sans variable fonts (with full OpenType GSUB tables intact;
+ * Google Fonts' subsetter strips salt/ss01/ss04). In Noto Sans v2.015:
+ * - `salt` / `ss04`: Titling Alternates (barless I, non-descending J — "Noto IKEA")
+ * - `ss01`: Double-storey italic `a`
  */
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/NotoSans-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/NotoSans-Italic-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
 
 @theme {
   --font-display: "Momo Trust Display", system-ui, sans-serif;
   --font-sans: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans--font-feature-settings: "salt" 1, "ss01" 1, "ss04" 1;
+  --default-font-feature-settings: "salt" 1, "ss01" 1, "ss04" 1;
   --color-brand: #8b7bf7;
   --color-brand-hover: #7664eb;
   --color-brand-dark: #5b4bc4;
@@ -41,8 +48,7 @@
 
   html {
     font-family: var(--font-sans);
-    font-feature-settings: "salt" 1, "ss01" 1;
-    font-variant-alternates: stylistic(1);
+    font-feature-settings: "salt" 1, "ss01" 1, "ss04" 1;
   }
 
   h1,
@@ -51,6 +57,7 @@
   h4,
   .font-display {
     font-family: var(--font-display);
+    font-feature-settings: normal;
   }
 
   a:focus-visible,
@@ -63,17 +70,16 @@
 
 .prose {
   font-family: var(--font-sans);
-  font-feature-settings: "salt" 1, "ss01" 1;
-  font-variant-alternates: stylistic(1);
+  font-feature-settings: "salt" 1, "ss01" 1, "ss04" 1;
 }
 
 .prose :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-display);
+  font-feature-settings: normal;
 }
 
 .prose :is(p, li, blockquote, td, th, figcaption) {
-  font-feature-settings: "salt" 1, "ss01" 1;
-  font-variant-alternates: stylistic(1);
+  font-feature-settings: "salt" 1, "ss01" 1, "ss04" 1;
 }
 
 .prose a {
