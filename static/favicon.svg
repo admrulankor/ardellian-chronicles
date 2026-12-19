@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>Ardellian Chronicles</title>
+  <defs>
+    <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8b7bf7"/>
+      <stop offset="1" stop-color="#5b4bc4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#violet)"/>
+  <path fill="white" d="M8 52 26 10H38L56 52H45L32 20 19 52Z"/>
+  <path fill="white" d="M10 33Q23 33 32 39Q41 33 54 33V41Q41 41 32 48Q23 41 10 41Z"/>
+</svg>
