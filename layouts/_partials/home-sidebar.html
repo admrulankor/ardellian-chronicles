@@ -1,0 +1,36 @@
+{{- $serial := "https://www.royalroad.com/fiction/212994/why-hire-a-local-when-i-can-become-one-space-opera" -}}
+<aside aria-label="More from the author" class="lg:col-start-2 lg:row-start-1 lg:row-span-2 space-y-10 text-neutral-700 dark:text-neutral-300">
+  <section>
+    <h2 class="font-display text-2xl sm:text-3xl text-neutral-950 dark:text-white mb-3">Read my serial!</h2>
+    <p>Ardellians also appear in the first arc of my LitRPG serial, <em>Why Hire a Local When I Can Become One?</em></p>
+    <a href="{{ $serial }}" class="group block mt-5 max-w-[400px] mx-auto">
+      <img src="{{ "images/WHAL-Cover.jpg" | relURL }}" width="400" height="600"
+        alt="Why Hire a Local When I Can Become One? by Admiral Rulankor and Gordon P. Trent"
+        class="w-full rounded-lg shadow-md">
+      <span class="block mt-4 rounded-lg bg-brand-dark group-hover:bg-indigo-800 transition-colors text-white text-center font-bold px-4 py-3">
+        Read on Royal Road &rarr;
+      </span>
+    </a>
+  </section>
+
+  <section class="border-t border-neutral-200 dark:border-neutral-800 pt-8">
+    <h2 class="font-display text-2xl sm:text-3xl text-neutral-950 dark:text-white mb-3">Like my writing?</h2>
+    <p>Consider becoming my patron!</p>
+    <a href="https://patreon.com/admrulankor?utm_medium=unknown&amp;utm_source=join_link&amp;utm_campaign=creatorshare_creator&amp;utm_content=copyLink"
+      class="flex items-center justify-center gap-2 mt-4 rounded-lg bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 transition-colors font-bold px-4 py-3">
+      <span aria-hidden="true" class="text-xl text-[#ff424d]">&hearts;</span>
+      Join me on Patreon
+    </a>
+  </section>
+
+  {{- with hugo.Data.recommended.items }}
+    <section class="border-t border-neutral-200 dark:border-neutral-800 pt-8">
+      <h2 class="font-display text-2xl sm:text-3xl text-neutral-950 dark:text-white mb-4">Recommended</h2>
+      <ul class="space-y-3">
+        {{- range . }}
+          <li><a href="{{ .url | relURL }}" class="font-medium text-brand-dark dark:text-brand hover:underline">{{ .title }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+  {{- end }}
+</aside>

@@ -175,6 +175,36 @@ export default defineConfig({
         ],
       },
       {
+        name: "recommended",
+        label: "Recommended",
+        path: "data",
+        format: "yaml",
+        match: { include: "recommended" },
+        ui: { allowedActions: { create: false, delete: false } },
+        fields: [
+          {
+            type: "object",
+            name: "items",
+            label: "Links",
+            list: true,
+            openFormOnCreate: true,
+            ui: {
+              itemProps: (item) => ({ label: item?.title || "New link" }),
+            },
+            fields: [
+              { type: "string", name: "title", label: "Link text", required: true },
+              {
+                type: "string",
+                name: "url",
+                label: "URL",
+                description: "Use https:// for external links or a site path like lore/.",
+                required: true,
+              },
+            ],
+          },
+        ],
+      },
+      {
         name: "startHere",
         label: "Start Here",
         path: "data",

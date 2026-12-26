@@ -44,6 +44,7 @@ hugo new notes/my-note.md
 Useful front matter options:
 
 - `data/start_here.yaml` (or the **Start Here** collection in TinaCMS) — curates and orders the entries shown in the homepage **Start here** section.
+- Edit **Recommended** in TinaCMS or update `data/recommended.yaml` to add, reorder, or remove sidebar links. Each item has a `title` and a `url`. Use a full external URL or a site path such as `lore/`. An empty list hides the section.
 - `series: ["Series Name"]` — groups entries into a numbered reading sequence.
 - `tags: ["tag1", "tag2"]` — populates the weighted tag cloud and **Related Chronicles**.
 - `toc: true` — displays an expandable Table of Contents on the post page.
@@ -63,7 +64,7 @@ Useful front matter options:
 
 ## TinaCMS
 
-This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.ts` for all four collections (`Stories`, `Lore`, `Articles`, `Notes`), the `About` page, and the `Start Here` list:
+This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.ts` for all four collections (`Stories`, `Lore`, `Articles`, `Notes`), the `About` page, and the `Start Here` and `Recommended` lists.
 
 - **Local visual editing (no cloud account or MongoDB required):**
   ```powershell
