@@ -86,4 +86,6 @@ This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.t
 
 ## Disclaimer
 
-**This website contains non-erotic, artistic-intended depictions of male full frontal nudity.** I believe that non-erotic, artistic-intended depictions of male nudity doesn't violate the [GitHub Acceptable Use Policy on sexually obscene content](https://docs.github.com/en/site-policy/acceptable-use-policies/github-sexually-obscene-content).
+**This website contains non-erotic, artistic-intended depictions of male full frontal Greek-style nudity.**
+
+[As described on the site](https://ardell.rulankor.my.id/lore/welcome-to-ardell/), Ardellians prefer to be unclothed at all times, and that they don't do erotic activities. I believe that non-erotic, artistic-intended depictions of male Greek-style nudity do not violate the [GitHub Acceptable Use Policy on sexually obscene content](https://docs.github.com/en/site-policy/acceptable-use-policies/github-sexually-obscene-content).
