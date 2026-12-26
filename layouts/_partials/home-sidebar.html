@@ -35,6 +35,9 @@
             <a href="{{ .url | relURL }}"
               {{ if and $host (ne $host $siteHost) }}target="_blank" rel="noopener noreferrer"{{ end }}
               class="font-medium text-brand-dark dark:text-brand hover:underline">{{ .title }}</a>
+            {{- with .description }}
+              <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{{ . }}</p>
+            {{- end }}
           </li>
         {{- end }}
       </ul>

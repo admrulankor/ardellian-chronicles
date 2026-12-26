@@ -1,6 +1,7 @@
 items:
-  - title: Encyclopedia Aetheria (this site is set in Aetheria)
+  - title: Encyclopedia Aetheria
     url: 'https://aetheria.miraheze.org/wiki/Main_Page'
+    description: Ardellian Chronicles is set in Aetheria.
   - title: Eldraeverse / The Associated Worlds
     url: 'https://eldraeverse.com'
   - title: Orion's Arm Universe Project

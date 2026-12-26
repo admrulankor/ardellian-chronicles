@@ -200,6 +200,13 @@ export default defineConfig({
                 description: "Use https:// for external links or a site path like lore/.",
                 required: true,
               },
+              {
+                type: "string",
+                name: "description",
+                label: "Description",
+                description: "Optional text shown below the link in the homepage sidebar.",
+                ui: { component: "textarea" },
+              },
             ],
           },
         ],
