@@ -79,7 +79,7 @@ params:
   tagline: Where tomorrow warps
   description: Optimistic 1950s atompunk stories, lore, articles, and notes set across Ardell, Novara, and the Helion–Vesper federation.
   # Optional path under static/ (e.g. "images/hero.jpg"); leave empty for default banner
-  heroImage: ""
+  heroImage: "images/hero.jpg"
   mainSections:
     - stories
     - lore
