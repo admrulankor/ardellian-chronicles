@@ -52,7 +52,7 @@
   {{- end -}}
   {{- $recent := after 1 $posts | first 6 -}}
 
-  <!-- Two-Column Body (matches mockup) -->
+  <!-- Homepage content -->
   <div class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(270px,1fr)] gap-12 lg:gap-16 items-start">
     <!-- Left Column: Full-Text Latest Post -->
     <section aria-label="Latest post">
@@ -99,8 +99,7 @@
       {{- end -}}
     </section>
 
-    <!-- Right Sidebar: Start here + Latest posts -->
-    <aside aria-label="Discover chronicles" class="lg:sticky lg:top-8 space-y-12">
+    <div class="lg:col-start-1 lg:row-start-2 grid sm:grid-cols-2 gap-12">
       <section>
         <h2 class="font-display text-2xl sm:text-3xl text-neutral-950 dark:text-white mb-5">Start here</h2>
         {{- if gt (len $startHere) 0 -}}
@@ -155,6 +154,8 @@
           <p class="text-sm text-neutral-600 dark:text-neutral-400">More dispatches coming soon.</p>
         {{- end -}}
       </section>
-    </aside>
+    </div>
+
+    {{/* Future sidebar goes in lg:col-start-2 lg:row-start-1. */}}
   </div>
 {{ end }}
