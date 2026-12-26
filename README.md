@@ -83,3 +83,7 @@ This repository is configured with [TinaCMS](https://tina.io/) in `tina/config.t
      - Add `TINA_TOKEN` (Secret) — your TinaCloud Read-Only Content Token
      - Add `TINA_SEARCH_TOKEN` (Secret) — your TinaCloud Search Token (from TinaCloud → Tokens → Search) to enable in-CMS search indexing
   4. Push to `main` (including `tina/tina-lock.json` — whenever you edit `tina/config.ts`, run `npm.cmd run dev` to regenerate `tina/tina-lock.json` and commit/push it so TinaCloud can index your schema). `.github/workflows/hugo.yml` automatically passes `PAGES_BASE_PATH` and builds `<site-url>/admin/index.html` onto GitHub Pages. (Without those values, GitHub Pages builds skip `/admin/` cleanly.)
+
+## Disclaimer
+
+**This website contains non-erotic, artistic-intended depictions of male full frontal nudity.** I believe that non-erotic, artistic-intended depictions of male nudity doesn't violate the [GitHub Acceptable Use Policy on sexually obscene content](https://docs.github.com/en/site-policy/acceptable-use-policies/github-sexually-obscene-content).
