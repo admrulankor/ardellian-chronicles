@@ -12,8 +12,8 @@ This is **Ardell**—and, one crossing away beneath Vesper, **Novara**. At first
 
 - Why a mortician has to empty a dead man's pockets before the pockets vanish.
 - How a father commissions a son on convenient monthly installments—and why a citizen can outlive the neighborhood dialect he grew up speaking.
-- What happens when a crew links into the mint-green crystal at the apex of a gyro dome and stops being separate people until landing.
-- How a passenger can step barefoot onto a liner's open promenade between stars, watch a second sun rise, and still ring the purser from a telephone booth before dinner.
+- What happens when a crew links into the mint-green crystal in the crown of a gyro and flies the entire ship as one mind while each man keeps his own memories.
+- How a passenger can step naked onto a liner's open promenade between stars, watch a second sun rise, and still ring the purser from a telephone booth before dinner.
 - What waits past the scheduled routes for a federation that still assumes every crossing ends with fellow Ardellians at the ramp.
 
 ## Pick a Door
